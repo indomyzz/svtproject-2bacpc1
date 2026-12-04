@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ADN Lab — une expérience pédagogique interactive pour comprendre comment l'IA aide à analyser l'ADN et repérer des variants génétiques.">
+<title>ADN Lab | L'IA au cœur du code génétique</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--panel2:#142840;--text:#eef6ff;--muted:#a8bad0;--cyan:#57e3e0;--violet:#a995ff;--pink:#ff7eaa;--green:#76e3a5;--line:#29415b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#1b3152 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff15}.brand{font-weight:900;letter-spacing:.08em}.brand b{color:var(--cyan)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--cyan)}
+.hero{padding:76px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:16px 0}.gradient{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:640px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--cyan);color:#06131d;display:inline-flex;align-items:center;justify-content:center}.btn.secondary{background:#ffffff0b;color:var(--text);border:1px solid var(--line)}.hero-visual{background:linear-gradient(145deg,#142b43,#0b1929);border:1px solid var(--line);border-radius:26px;padding:26px;min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden}.hero-visual:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#57e3e018;filter:blur(35px)}.helix{width:100%;max-width:370px;position:relative;z-index:1}.helix svg{width:100%;height:auto}.floating{position:absolute;bottom:18px;right:18px;background:#0b1726;border:1px solid var(--line);padding:9px 13px;border-radius:10px;color:var(--green);font-size:.8rem}
+section{padding:58px 0}.section-head{max-width:700px;margin-bottom:26px}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;margin:7px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,var(--panel),#0d1a2a);border:1px solid var(--line);border-radius:18px;padding:22px}.icon{font-size:1.5rem}.card h3{margin:8px 0}.card p{color:var(--muted);margin:0;font-size:.94rem}.lab{background:linear-gradient(160deg,#10243a,#0b1928);border:1px solid var(--line);border-radius:22px;padding:26px}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.field-label{display:block;font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 8px}select{width:100%;padding:13px;background:#081625;color:var(--text);border:1px solid var(--line);border-radius:11px;font:inherit}.sequence{font-family:ui-monospace,SFMono-Regular,monospace;letter-spacing:.13em;font-size:clamp(1rem,2vw,1.35rem);background:#071321;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere;margin:10px 0}.base{display:inline-block;padding:2px 5px;border-radius:5px;margin:1px}.A{color:#75e5a5}.T{color:#ff9dbe}.C{color:#72c9ff}.G{color:#c0a7ff}.muted{color:var(--muted)}.result{border:1px solid var(--line);background:#091726;border-radius:14px;padding:18px;min-height:155px}.status{display:inline-block;border-radius:99px;padding:4px 10px;font-size:.78rem;font-weight:800;background:#ffffff12;margin-bottom:9px}.status.ok{color:var(--green)}.status.warn{color:#ffd27a}.status.info{color:var(--cyan)}.result h3{margin:4px 0 6px}.result p{color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.step:before{counter-increment:step;content:"0" counter(step);color:var(--cyan);font-weight:900;font-size:.82rem}.step h3{font-size:1rem;margin:8px 0 4px}.step p{font-size:.88rem;color:var(--muted);margin:0}.quizbox{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:18px;max-width:760px}.answers{display:grid;gap:9px;margin:15px 0}.answer{padding:12px 14px;text-align:left;background:#0a1929;color:var(--text);border:1px solid var(--line);border-radius:10px;cursor:pointer}.answer:hover{border-color:var(--cyan)}.answer:disabled{cursor:default;opacity:.85}.feedback{min-height:28px;color:var(--cyan);font-weight:700}.notice{border-left:3px solid var(--pink);padding:14px 17px;background:#ff7eaa0c;color:#d9e4f2;border-radius:0 12px 12px 0}.arabic{direction:rtl;text-align:right}.footer{border-top:1px solid #ffffff18;padding:28px 0 42px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.tag{font-size:.75rem;color:var(--cyan);border:1px solid #57e3e044;border-radius:99px;padding:4px 9px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-visual{min-height:260px}.cards{grid-template-columns:1fr}.lab-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{gap:10px;font-size:.8rem}}
+@media(max-width:480px){.navlinks a:nth-child(2){display:none}.steps{grid-template-columns:1fr}.lab{padding:17px}.hero h1{font-size:2.7rem}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <nav class="nav"><a class="brand" href="#">ADN <b>LAB</b></a><div class="navlinks"><a href="#comprendre">Comprendre</a><a href="#simulation">Simulation IA</a><a href="#quiz">Quiz</a></div></nav>
+</header>
+<main>
+<section class="wrap hero">
+ <div><div class="eyebrow">Projet scolaire · Intelligence artificielle & génétique</div><h1>Le code de la vie.<br><span class="gradient">Décrypté par l'IA.</span></h1><p>Comment une intelligence artificielle peut-elle aider les scientifiques à lire l'ADN, repérer des variations génétiques et mieux comprendre certaines maladies héréditaires ? Explorez une mini-expérience interactive.</p><div class="actions"><a class="btn" href="#simulation">Lancer la simulation&nbsp; ↗</a><a class="btn secondary" href="#comprendre">Découvrir le principe</a></div></div>
+ <div class="hero-visual"><div class="helix"><svg viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M90 10 C300 70 60 220 270 290" stroke="#57e3e0" stroke-width="7" stroke-linecap="round"/><path d="M270 10 C60 70 300 220 90 290" stroke="#a995ff" stroke-width="7" stroke-linecap="round"/><g stroke="#7894b5" stroke-width="3"><path d="M115 22L245 22M155 54L205 54M190 88L170 88M205 122L155 122M185 156L175 156M145 190L215 190M110 224L250 224M95 258L265 258"/></g><g fill="#57e3e0"><circle cx="115" cy="22" r="5"/><circle cx="205" cy="54" r="5"/><circle cx="170" cy="88" r="5"/><circle cx="155" cy="122" r="5"/><circle cx="175" cy="156" r="5"/><circle cx="215" cy="190" r="5"/><circle cx="250" cy="224" r="5"/><circle cx="265" cy="258" r="5"/></g></svg></div><div class="floating">A · T · C · G&nbsp; /&nbsp; données génétiques</div></div>
+</section>
+<section id="comprendre" class="wrap">
+ <div class="section-head"><div class="eyebrow">01 · Les bases</div><h2>De quoi parle-t-on exactement ?</h2><p>L'ADN contient des instructions biologiques. L'IA peut aider à analyser ces longues suites de lettres, mais elle ne « lit » pas un diagnostic médical à elle seule.</p></div>
+ <div class="cards">
+  <article class="card"><div class="icon">🧬</div><h3>L'ADN, un alphabet à 4 lettres</h3><p>L'information génétique est codée par quatre bases : A (adénine), T (thymine), C (cytosine) et G (guanine). Leur ordre forme une séquence.</p></article>
+  <article class="card"><div class="icon">🔎</div><h3>Les variations génétiques</h3><p>Une variation, ou variant, est une différence dans une séquence d'ADN. Beaucoup sont sans effet connu ; certaines peuvent influencer le fonctionnement d'un gène.</p></article>
+  <article class="card"><div class="icon">🤖</div><h3>Le rôle de l'IA</h3><p>Des algorithmes peuvent comparer des séquences, repérer des motifs et aider à estimer si un variant mérite une étude plus approfondie.</p></article>
+ </div>
+</section>
+<section class="wrap" id="simulation">
+ <div class="section-head"><div class="eyebrow">02 · Laboratoire interactif</div><h2>Simule une analyse génétique</h2><p>Choisis un exemple pédagogique. Le programme compare une séquence de référence à une séquence contenant une variation, puis affiche une interprétation simplifiée.</p></div>
+ <div class="lab">
+  <div class="lab-grid">
+   <div><label class="field-label" for="case">Exemple à étudier</label><select id="case"><option value="normal">Séquence sans variation dans cet exemple</option><option value="substitution">Substitution d'une base</option><option value="deletion">Délétion d'une base</option></select><p class="muted" style="font-size:.88rem">Séquences fictives courtes, créées uniquement pour apprendre le principe.</p>
+    <div class="field-label">Séquence de référence</div><div id="reference" class="sequence"></div>
+    <div class="field-label">Séquence observée</div><div id="observed" class="sequence"></div>
+   </div>
+   <div><div class="field-label">Résultat de l'analyse informatique</div><div id="result" class="result" aria-live="polite"></div><div class="actions"><button class="btn" id="analyze">Analyser la séquence</button><button class="btn secondary" id="reset">Réinitialiser</button></div></div>
+  </div>
+ </div>
+</section>
+<section class="wrap">
+ <div class="section-head"><div class="eyebrow">03 · Dans la recherche réelle</div><h2>Comment les scientifiques procèdent-ils ?</h2><p>Voici une version simplifiée du parcours, de l'échantillon biologique à l'interprétation.</p></div>
+ <div class="steps">
+  <article class="step"><h3>Prélever & séquencer</h3><p>Un laboratoire prépare un échantillon et détermine l'ordre des bases de l'ADN.</p></article>
+  <article class="step"><h3>Comparer</h3><p>Les données sont comparées à une séquence de référence pour repérer des différences.</p></article>
+  <article class="step"><h3>Analyser avec l'IA</h3><p>Des modèles peuvent classer les variants et aider à repérer ceux à examiner.</p></article>
+  <article class="step"><h3>Vérifier par des experts</h3><p>Des spécialistes confrontent les résultats aux preuves scientifiques et au contexte médical.</p></article>
+ </div>
+</section>
+<section class="wrap" id="quiz">
+ <div class="section-head"><div class="eyebrow">04 · Vérifie tes connaissances</div><h2>Mini-quiz</h2><p>Trois questions pour vérifier ce que tu as compris.</p></div>
+ <div class="quizbox"><div class="tag" id="progress">Question 1 / 3</div><h3 id="question" style="margin-bottom:8px">Combien de bases principales composent l'ADN ?</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn secondary" id="next" style="display:none">Question suivante →</button></div>
+</section>
+<section class="wrap">
+ <div class="notice"><strong>Important — limite médicale :</strong> cette page est une démonstration éducative. Elle utilise des séquences fictives et ne détecte aucune maladie. Un variant ne signifie pas automatiquement qu'une personne est malade. Seuls des professionnels et des laboratoires qualifiés peuvent interpréter un test génétique dans son contexte.</div>
+ <div class="card arabic" style="margin-top:18px"><div class="eyebrow">ملخص بالدارجة</div><h3>كيفاش كيعاون الذكاء الاصطناعي؟</h3><p>الـ ADN فيه معلومات مكتوبة بأربع قواعد: A و T و C و G. العلماء كيحددو ترتيب هاد القواعد، ومن بعد كيستعملو برامج الذكاء الاصطناعي باش يقارنو السلاسل ويكتاشفو الاختلافات. هاد الاختلافات ماشي بالضرورة مرض؛ خاص الخبراء يدرسوها ويتأكدو منها.</p></div>
+</section>
+</main>
+<footer class="wrap footer"><div><strong>ADN LAB</strong> · Projet pédagogique sur l'IA et la génétique</div><div>Conçu pour apprendre · Démonstration non médicale</div></footer>
+<script>
+const examples={
+ normal:{ref:"ATG CCA TTT GGA",obs:"ATG CCA TTT GGA",type:"same",title:"Aucune différence détectée",desc:"Dans cet exemple, les deux séquences sont identiques. Cela ne permet pas de conclure quoi que ce soit sur la santé."},
+ substitution:{ref:"ATG CCA TTT GGA",obs:"ATG CTA TTT GGA",type:"sub",title:"Substitution détectée",desc:"Une base a changé : le deuxième triplet passe de CCA à CTA. Dans la vraie vie, l'effet dépend du gène, de la position et des preuves scientifiques."},
+ deletion:{ref:"ATG CCA TTT GGA",obs:"ATG CAT TTG GA",type:"del",title:"Différence de longueur détectée",desc:"Une base semble manquer dans la séquence observée. Une délétion peut parfois modifier la lecture du code génétique, mais cet exemple ne correspond à aucune maladie réelle."}
+};
+const $=id=>document.getElementById(id);let analyzed=false;
+function colored(s){return s.split("").map(c=>c===" "?" ":`<span class="base ${c}">${c}</span>`).join("")}
+function render(){const x=examples[$("case").value];$("reference").innerHTML=colored(x.ref);$("observed").innerHTML=colored(x.obs);$("result").innerHTML='<span class="status info">En attente</span><h3>Prêt pour l’analyse</h3><p>Clique sur « Analyser la séquence » pour comparer les deux suites de bases.</p>';analyzed=false}
+$("case").addEventListener("change",render);
+$("analyze").addEventListener("click",()=>{const x=examples[$("case").value];let status=x.type==="same"?"ok":x.type==="sub"?"warn":"warn";let label=x.type==="same"?"Correspondance":x.type==="sub"?"Variation ponctuelle":"Variation de longueur";$("result").innerHTML=`<span class="status ${status}">${label}</span><h3>${x.title}</h3><p>${x.desc}</p><p style="margin-top:10px;font-size:.82rem;color:#57e3e0">Étape informatique : comparaison de séquences · interprétation pédagogique</p>`;analyzed=true});
+$("reset").addEventListener("click",render);render();
+const quiz=[
+ {q:"Combien de bases principales composent l'ADN ?",a:["Deux","Quatre","Six"],correct:1,why:"Les quatre bases sont A, T, C et G."},
+ {q:"Une variation dans l'ADN signifie-t-elle toujours une maladie ?",a:["Oui, toujours","Non, pas nécessairement","On peut le savoir juste avec une lettre"],correct:1,why:"Beaucoup de variants n'ont pas d'effet connu. Leur interprétation demande des preuves."},
+ {q:"Quel est un rôle possible de l'IA en génétique ?",a:["Remplacer le médecin","Comparer des séquences et repérer des motifs","Modifier automatiquement l'ADN"],correct:1,why:"L'IA peut aider à analyser les données, mais les résultats doivent être vérifiés par des spécialistes."}
+];let qi=0,score=0,locked=false;
+function showQ(){locked=false;$("progress").textContent=`Question ${qi+1} / ${quiz.length}`;$("question").textContent=quiz[qi].q;$("feedback").textContent="";$("next").style.display="none";$("answers").innerHTML="";quiz[qi].a.forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=a;b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)})}
+function choose(i){if(locked)return;locked=true;let q=quiz[qi];if(i===q.correct)score++;[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.style.borderColor="#76e3a5"});$("feedback").textContent=(i===q.correct?"Bonne réponse ! ":"Pas tout à fait. ")+q.why;$("next").textContent=qi===quiz.length-1?`Voir mon score (${score}/${quiz.length})`:"Question suivante →";$("next").style.display="inline-flex"}
+$("next").addEventListener("click",()=>{if(qi<quiz.length-1){qi++;showQ()}else{$("progress").textContent="Quiz terminé";$("question").textContent=`Ton score : ${score} / ${quiz.length}`;$("answers").innerHTML="";$("feedback").textContent="Bravo pour ta participation ! Tu peux refaire le quiz en rechargeant la page.";$("next").style.display="none"}});
+showQ();
+</script>
+</body>
+</html>
